@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Anis Exam — المنصة المتكاملة</title>
+<style>
+:root{
+  --bg:#0b0f1a;
+  --panel:linear-gradient(180deg,#07122720,#0f1b2b40);
+  --card:#0e1624;
+  --muted:#9fb7d6;
+  --accent1:#6a5af9;
+  --accent2:#4dc3ff;
+  --accent-grad:linear-gradient(90deg,var(--accent2),var(--accent1));
+  --danger:#ff4d4f;
+  --glass: rgba(255,255,255,0.03);
+  --ui-radius:12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:"Tajawal","Cairo",sans-serif;background:linear-gradient(180deg,#05060a,#071126);color:#eaf2ff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;position:relative;z-index:60}
+.brand{display:flex;align-items:center;gap:12px}
+.logoBox{width:64px;height:64px;border-radius:14px;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;color:#021;font-weight:900;font-size:22px;box-shadow:0 10px 40px rgba(106,90,249,0.12)}
+.iqBadge{background:#fff;color:#021;padding:4px 8px;border-radius:8px;font-weight:800;margin-left:6px;font-size:12px}
+.headerRight{display:flex;gap:10px;align-items:center}
+.btn{padding:10px 14px;border-radius:10px;border:none;background:transparent;color:#eaf2ff;cursor:pointer;font-weight:700}
+.btnFilled{background:var(--accent1);color:white;box-shadow:0 10px 30px rgba(106,90,249,0.12)}
+.small{padding:8px 10px;border-radius:8px;border:1px solid var(--glass);background:transparent}
+
+/* matrix background */
+.matrix-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:0.12}
+.matrix-bg span{position:absolute;top:-80px;color:#7af0b5;font-family:monospace;font-size:18px;opacity:0.8;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-50px);opacity:1}100%{transform:translateY(110vh);opacity:0}}
+
+/* container */
+.container{max-width:1180px;margin:22px auto;padding:0 18px;position:relative;z-index:20}
+.hero{display:flex;gap:20px;align-items:center;padding:22px;border-radius:14px;margin-bottom:18px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 20px 70px rgba(2,6,23,0.6)}
+.heroLeft{flex:1}
+.hTitle{font-size:28px;margin:0 0 8px;background:var(--accent-grad);-webkit-background-clip:text;color:transparent;font-weight:900}
+.hSub{color:var(--muted);margin:0 0 12px}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap}
+.bigCTA{background:var(--danger);color:white;padding:12px 18px;border-radius:12px;font-weight:900;border:none;cursor:pointer;box-shadow:0 12px 36px rgba(255,77,79,0.12)}
+.ghostCTA{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:12px;cursor:pointer}
+
+/* layout */
+.grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+.panel{background:var(--card);padding:16px;border-radius:var(--ui-radius);box-shadow:0 14px 40px rgba(2,6,23,0.6);border:1px solid var(--glass)}
+.label{font-weight:800;margin-top:6px;color:var(--muted)}
+.input, select, textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-top:8px}
+.formRow{display:flex;gap:10px}
+.formRow .input{flex:1}
+
+/* topics list */
+.sectionTitle{font-size:18px;font-weight:900;color:var(--accent1);margin:10px 0}
+.cardTopic{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;margin-bottom:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));transition:transform .22s;box-shadow:0 8px 30px rgba(2,6,23,0.5)}
+.cardTopic:hover{transform:translateY(-6px)}
+.thumb{width:110px;height:72px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.meta{flex:1}
+.meta .title{font-weight:900}
+.meta .metaSmall{color:var(--muted);margin-top:6px;font-size:13px}
+.actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.link-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:inherit}
+.del-btn{background:#ff5b5b;color:white;padding:8px 10px;border-radius:8px;border:none}
+.edit-btn{background:#ffd166;color:#021;padding:8px 10px;border-radius:8px;border:none}
+
+/* comments */
+.comments{margin-top:10px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)}
+.comment{display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:8px;margin-bottom:8px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01))}
+.comment .text{flex:1}
+.smallBtn{padding:6px 8px;border-radius:8px;border:none;cursor:pointer}
+.like{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#031}
+.report{background:#ffb74d}
+.cdel{background:#ff6b6b;color:white}
+
+/* viewer */
+#viewerModal{position:fixed;inset:0;background:rgba(2,6,23,0.75);display:none;align-items:center;justify-content:center;z-index:999}
+.viewerBox{width:92%;max-width:1100px;height:86%;background:linear-gradient(180deg,#0b1220,#091125);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.viewerHead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.02)}
+.viewerFrame{flex:1;border:none;background:white}
+
+/* admin panel */
+.adminPanel{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(106,90,249,0.07), rgba(77,195,255,0.03));display:none}
+
+/* footer */
+.footer{margin-top:30px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+.counter{font-weight:900;color:var(--accent2);margin-left:8px}
+
+/* responsive */
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.hero{flex-direction:column}.thumb{width:84px;height:60px}}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- Matrix/3D background -->
+<div class="matrix-bg" id="matrix"></div>
+
+<!-- Header -->
+<div class="header">
+  <div class="brand">
+    <div class="logoBox">An</div>
+    <div style="display:flex;flex-direction:column">
+      <div style="font-weight:900">Anis Exam</div>
+      <div style="font-size:12px;color:var(--muted)">منصة المراجعة والشروح</div>
+    </div>
+    <div class="iqBadge">iQ</div>
+  </div>
+
+  <div class="headerRight">
+    <!-- social quick login (local simulation) -->
+    <button class="small" onclick="socialLogin('google')">تسجيل بـ Google</button>
+    <button class="small" onclick="socialLogin('facebook')">تسجيل بـ Facebook</button>
+    <button class="btn" onclick="openContact()">تواصل معنا</button>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="container">
+  <div class="hero">
+    <div class="heroLeft">
+      <div class="hTitle">منصة Anis Exam — مراجعات وفرضيات وأمتحانات</div>
+      <div class="hSub">محتوى مرتب حسب الطور، السنة، المادة والنوع — واجهة احترافية لحفظ ومشاركة المواضيع.</div>
+      <div class="heroActions">
+        <button class="bigCTA" onclick="scrollToAdd()">🚀 ابدأ الآن</button>
+        <button class="ghostCTA" onclick="filterBy('امتحان فرض')">📘 الفروض والاختبارات</button>
+      </div>
+    </div>
+    <div style="width:260px">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" style="width:100%;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,0.6)" alt="student">
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- left -->
+    <div>
+      <div class="panel" id="controls">
+        <h3>🔐 تفعيل المدير</h3>
+        <input id="adminCode" class="input" type="password" placeholder="أدخل كود المدير">
+        <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+          <button class="btn btnFilled" onclick="adminLogin()">تفعيل</button>
+          <div id="adminBadge" style="color:#7effa0;font-weight:900"></div>
+        </div>
+
+        <div class="adminPanel" id="adminPanel">
+          <h4>لوحة المدير</h4>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" onclick="showReported()">التعليقات المبلغ عنها</button>
+            <button class="btn" onclick="exportData()">تصدير البيانات</button>
+          </div>
+        </div>
+
+        <hr style="margin:14px 0;border-color:rgba(255,255,255,0.03)">
+
+        <h3>➕ إضافة محتوى جديد</h3>
+        <label class="label">الطور</label>
+        <select id="cycle" class="input" onchange="updateYears()"><option>متوسط</option><option>ثانوي</option></select>
+
+        <label class="label">السنة / المستوى</label>
+        <select id="year" class="input"></select>
+
+        <label class="label">المادة</label>
+        <select id="subject" class="input"><option>رياضيات</option><option>علوم</option><option>فيزياء</option><option>تكنولوجيا</option><option>انجليزية</option><option>عربية</option></select>
+
+        <label class="label">الصنف</label>
+        <select id="ctype" class="input"><option>موضوع</option><option>ملخص</option><option>درس</option><option>امتحان فرض</option></select>
+
+        <label class="label">العنوان</label>
+        <input id="title" class="input" placeholder="مثال: فرض الفصل الأول">
+
+        <label class="label">رابط الملف (PDF أو صورة)</label>
+        <input id="link" class="input" placeholder="https://example.com/file.pdf">
+
+        <label class="label">صورة معاينة (اختياري)</label>
+        <input id="thumb" class="input" placeholder="https://...">
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btnFilled" onclick="addTopic()">إضافة المحتوى</button>
+          <button class="btn" onclick="clearAll()">مسح الكل (تجريبي)</button>
+        </div>
+      </div>
+
+      <!-- topics container -->
+      <div id="topicsContainer" style="margin-top:16px"></div>
+    </div>
+
+    <!-- right -->
+    <div>
+      <div class="panel">
+        <h4>معاينة</h4>
+        <img id="previewImg" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" style="width:100%;border-radius:8px;height:160px;object-fit:cover">
+        <p style="margin-top:12px;color:var(--muted)">اضغط على فتح لعرض الملف داخل الموقع (iframe). إن لم يفتح فالمصدر يمنع العرض داخل iframe — عندها سيُفتح في تبويب جديد.</p>
+
+        <h4 style="margin-top:12px">فلتر سريع</h4>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" onclick="filterAll()">الكل</button>
+          <button class="btn" onclick="filterBy('امتحان فرض')">امتحانات</button>
+          <button class="btn" onclick="filterBy('ملخص')">ملخصات</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h4>إحصائيات</h4>
+        <div id="stats" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:30px;text-align:center">
+    <button class="bigCTA" onclick="scrollToAdd()">🔥 أضف موضوع جديد</button>
+  </div>
+
+  <div class="footer">
+    تواصل مع صاحب الموقع: <a href="https://www.instagram.com/anis__edit__lounas" target="_blank">@anis__edit__lounas</a>
+    — شارة: <span style="background:#fff;color:#021;padding:3px 8px;border-radius:8px;margin-right:8px">iQ</span>
+    <div style="margin-top:8px">زوار الموقع: <span class="counter" id="visitorCount">0</span></div>
+  </div>
+</div>
+
+<!-- viewer modal -->
+<div id="viewerModal"><div class="viewerBox"><div class="viewerHead"><div class="title">عرض الملف داخل الموقع</div><div><button class="btn" onclick="closeViewer()">إغلاق</button></div></div><iframe id="viewerFrame" class="viewerFrame"></iframe></div></div>
+
+<script>
+/* ========== Configuration (الكود السري غير ظاهر في الواجهة) ========== */
+const ADMIN_CODE = 'Anis123'; // محفوظ هنا لكن لا يظهر للمستخدم
+let isAdmin = false;
+let topics = JSON.parse(localStorage.getItem('anis_topics_v2')||'[]');
+
+/* ===== visitor counter (محلي) ===== */
+(function countVisit(){
+  let n = parseInt(localStorage.getItem('anis_visit_count')||'0',10);
+  n = n + 1;
+  localStorage.setItem('anis_visit_count', String(n));
+  document.addEventListener('DOMContentLoaded', ()=> {
+    const el = document.getElementById('visitorCount'); if(el) el.textContent = n;
+  });
+})();
+
+/* ===== Matrix background init ===== */
+(function initMatrix(){
+  const el = document.getElementById('matrix');
+  if(!el) return;
+  const symbols = ["1","2","3","4","5","6","7","8","9","0","+","-","×","÷","√","π","∑","Δ","∫","%","=","x","y","z"];
+  for(let i=0;i<60;i++){
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left = (Math.random()*100) + 'vw';
+    s.style.animationDuration = (3 + Math.random()*6) + 's';
+    s.style.animationDelay = (Math.random()*5) + 's';
+    s.style.fontSize = (12 + Math.random()*18) + 'px';
+    el.appendChild(s);
+  }
+})();
+
+/* ===== Helpers ===== */
+function showToast(msg, ms=1600){ const t=document.createElement('div'); t.textContent=msg; Object.assign(t.style,{position:'fixed',left:'50%',transform:'translateX(-50%)',bottom:'22px',padding:'10px 14px',borderRadius:'8px',background:'linear-gradient(90deg,var(--accent2),var(--accent1))',color:'#021',zIndex:1200}); document.body.appendChild(t); setTimeout(()=>t.remove(),ms); }
+function uid(){ return 't_'+Date.now()+'_'+Math.floor(Math.random()*999); }
+
+/* ===== Social login (محاكاة) ===== */
+function socialLogin(provider){
+  const name = prompt('أدخل اسمك لاختبار تسجيل ' + provider, provider + '_user');
+  if(!name) return;
+  sessionStorage.setItem('anis_user', name);
+  showToast('مرحباً ' + name + ' — تم تسجيل الدخول عبر ' + provider);
+}
+
+/* ===== cycle -> years logic ===== */
+function updateYears(){
+  const cycle = document.getElementById('cycle').value;
+  const yearSelect = document.getElementById('year');
+  yearSelect.innerHTML = '';
+  if(cycle === 'متوسط'){
+    ['السنة الأولى','السنة الثانية','السنة الثالثة'].forEach(y=> {
+      const o = document.createElement('option'); o.value = y; o.textContent = y; yearSelect.appendChild(o);
+    });
+  } else { // ثانوي
+    ['السنة الأولى ثانوي','السنة الثانية ثانوي','بكالوريا'].forEach(y=> {
+      const o = document.createElement('option'); o.value = y; o.textContent = y; yearSelect.appendChild(o);
+    });
+  }
+}
+
+/* ===== admin actions ===== */
+function adminLogin(){
+  const code = document.getElementById('adminCode').value.trim();
+  if(code === ADMIN_CODE){
+    isAdmin = true;
+    document.getElementById('adminBadge').textContent = '✔ المدير مفعل';
+    document.getElementById('adminPanel').style.display = 'block';
+    showToast('صلاحيات المدير مفعّلة');
+    renderAll();
+  } else showToast('كود خاطئ');
+}
+
+/* ===== add / delete / edit topics ===== */
+function addTopic(){
+  if(!isAdmin){ showToast('لا يمكن الإضافة بدون كود المدير'); return; }
+  const cycle = document.getElementById('cycle').value;
+  const year = document.getElementById('year').value;
+  const subject = document.getElementById('subject').value;
+  const type = document.getElementById('ctype').value;
+  const title = document.getElementById('title').value.trim();
+  const link = document.getElementById('link').value.trim();
+  const thumb = document.getElementById('thumb').value.trim();
+  if(!title || !link){ showToast('اكمل الحقول الأساسية'); return; }
+  const item = { id: uid(), cycle, year, subject, type, title, link, thumb, created: Date.now() };
+  topics.push(item);
+  localStorage.setItem('anis_topics_v2', JSON.stringify(topics));
+  renderAll();
+  document.getElementById('title').value=''; document.getElementById('link').value=''; document.getElementById('thumb').value='';
+  showToast('تمت إضافة الموضوع');
+}
+
+function deleteTopic(id){
+  if(!isAdmin){ showToast('غير مسموح'); return; }
+  if(!confirm('هل تريد حذف هذا الموضوع؟')) return;
+  topics = topics.filter(t => t.id !== id);
+  localStorage.removeItem('comments_'+id);
+  localStorage.setItem('anis_topics_v2', JSON.stringify(topics));
+  renderAll();
+  showToast('تم الحذف');
+}
+
+function editTopic(id){
+  if(!isAdmin){ showToast('غير مسموح'); return; }
+  const item = topics.find(t=>t.id===id);
+  if(!item) return;
+  const newTitle = prompt('عنوان جديد:', item.title);
+  if(!newTitle) return;
+  const newLink = prompt('رابط جديد:', item.link);
+  if(!newLink) return;
+  // تحديث
+  item.title = newTitle;
+  item.link = newLink;
+  localStorage.setItem('anis_topics_v2', JSON.stringify(topics));
+  renderAll();
+  showToast('تم تحديث الموضوع');
+}
+
+/* ===== render topics grouped ===== */
+function renderAll(filter='all'){
+  const container = document.getElementById('topicsContainer');
+  container.innerHTML = '';
+  if(topics.length === 0){ container.innerHTML = '<div class="panel">لا يوجد محتوى بعد</div>'; updateStats(); return; }
+
+  const cycles = [...new Set(topics.map(t=>t.cycle))];
+  cycles.forEach(cycle=>{
+    const panel = document.createElement('div'); panel.className='panel';
+    panel.innerHTML = `<div class="sectionTitle">🏫 طور: ${cycle}</div>`;
+    const years = [...new Set(topics.filter(x=>x.cycle===cycle).map(x=>x.year))];
+    years.forEach(year=>{
+      const yearDiv = document.createElement('div');
+      yearDiv.innerHTML = `<h4 style="color:var(--accent2);margin-top:8px">📘 ${year}</h4>`;
+      const subjects = [...new Set(topics.filter(x=>x.cycle===cycle && x.year===year).map(x=>x.subject))];
+      subjects.forEach(subject=>{
+        const subjDiv = document.createElement('div');
+        subjDiv.innerHTML = `<h5 style="margin-top:8px">📗 ${subject}</h5>`;
+        ['امتحان فرض','موضوع','ملخص','درس'].forEach(tp=>{
+          const arr = topics.filter(x=>x.cycle===cycle && x.year===year && x.subject===subject && x.type===tp);
+          if(filter !== 'all' && filter !== tp) return;
+          if(arr.length === 0) return;
+          const sec = document.createElement('div'); sec.innerHTML = `<div style="font-weight:800;margin-bottom:8px">${tp} — الترتيب:</div>`;
+          arr.forEach((it, idx)=>{
+            const div = document.createElement('div'); div.className='cardTopic';
+            div.innerHTML = `
+              <div style="display:flex;gap:12px;align-items:center;width:100%;">
+                <div class="thumb"><img src="${it.thumb || 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop'}" alt=""></div>
+                <div class="meta"><div class="title">${idx+1}. ${it.title}</div><div class="metaSmall">${it.type} — ${it.subject} — ${new Date(it.created).toLocaleString()}</div></div>
+                <div class="actions">
+                  <button class="link-btn" onclick="openViewer('${encodeURIComponent(it.link)}')">فتح</button>
+                  ${isAdmin?`<button class="edit-btn" onclick="editTopic('${it.id}')">✏️ تعديل</button>`:''}
+                  ${isAdmin?`<button class="del-btn" onclick="deleteTopic('${it.id}')">حذف</button>`:''}
+                </div>
+              </div>
+              <div class="comments" id="comments_${it.id}">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div style="font-weight:800">التعليقات (<span id="count_${it.id}">0</span>)</div>
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <input id="input_${it.id}" placeholder="اكتب تعليقاً ..." style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit;width:60%">
+                    <button class="smallBtn btnFilled" onclick="submitComment('${it.id}')">إضافة</button>
+                  </div>
+                </div>
+                <div id="list_${it.id}" style="margin-top:8px"></div>
+              </div>
+            `;
+            sec.appendChild(div);
+          });
+          subjDiv.appendChild(sec);
+        });
+        yearDiv.appendChild(subjDiv);
+      });
+      panel.appendChild(yearDiv);
+    });
+    container.appendChild(panel);
+  });
+
+  // render comments for each topic
+  topics.forEach(t => renderComments(t.id));
+  updateStats();
+}
+
+/* ===== viewer (iframe) ===== */
+function openViewer(enc){
+  const 
